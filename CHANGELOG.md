@@ -1,4 +1,5 @@
 ## 2.6.2
+* **Fork:** Groovy `flavorizr.gradle` now emits Gradle 10-safe assignment: `dimension = `, `applicationId = `, and customConfig as `key = value` (a value already starting with `=` keeps a single `=`)
 
 * **Fork:** Fixed black iOS launch screen after `flutter_native_splash` — sync FNS `LaunchImage{Flavor}` into flavorizr `{flavor}LaunchImage` and apply splash `color` to `{flavor}LaunchScreen.storyboard` (Info.plist already points at those names)
 * **Fork:** Run splash create whenever `yamls/flutter_native_splash-<flavor>.yaml` exists (not only when `instructions` is omitted)

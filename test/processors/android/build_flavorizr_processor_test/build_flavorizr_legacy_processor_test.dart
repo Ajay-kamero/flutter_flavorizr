@@ -71,4 +71,20 @@ void main() {
 
     expect(actual, matcher);
   });
+
+  test('Leading "=" in customConfig is kept as a single "="', () {
+    final apple = flavorizr.flavors!['apple']!;
+    apple.android!.customConfig['manifestPlaceholders'] =
+        '= [deepLinkHost: "apple"]';
+
+    final actual = AndroidFlavorizrLegacyProcessor(
+      config: flavorizr,
+      input: '',
+      logger: logger,
+    ).execute();
+
+    expect(actual, contains('manifestPlaceholders = [deepLinkHost: "apple"]'));
+    expect(actual, isNot(contains('= =')));
+    expect(actual, contains('signingConfig = flavorSigning.green'));
+  });
 }

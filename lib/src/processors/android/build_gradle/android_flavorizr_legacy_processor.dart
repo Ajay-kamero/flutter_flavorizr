@@ -78,12 +78,19 @@ class AndroidFlavorizrLegacyProcessor extends StringProcessor {
 
     config.androidFlavors.forEach((name, flavor) {
       buffer.writeln('        $name {');
-      buffer.writeln('            dimension "$flavorDimension"');
+      buffer.writeln('            dimension = "$flavorDimension"');
       buffer.writeln(
-          '            applicationId "${flavor.android?.applicationId}"');
+          '            applicationId = "${flavor.android?.applicationId}"');
 
       flavor.android?.customConfig.forEach((key, value) {
-        buffer.writeln('            $key $value');
+        // Gradle 10 removes Groovy space-assignment. Values that already
+        // start with "=" (legacy Kamero customConfig) keep a single "=".
+        final v = value.toString().trimLeft();
+        if (v.startsWith('=')) {
+          buffer.writeln('            $key $v');
+        } else {
+          buffer.writeln('            $key = $v');
+        }
       });
 
       final Map<String, ResValue> resValues = LinkedHashMap.from({

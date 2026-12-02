@@ -490,6 +490,7 @@ flavors:
           signingConfig: flavorSigning.green
           versionCode: 1000
           minSdkVersion: 23
+          manifestPlaceholders: '= [deepLinkHost: "apple"]' # a leading "=" is kept as the only "="
           # ..... and any custom property you want to add
 ```
 
@@ -497,12 +498,13 @@ This .yml part, generate this custom android flavor:
 
 ```groovy
 apple {
-  dimension "flavor-type"
-  applicationId "com.example.apple"
-  versionNameSuffix "-green-prod"
-  signingConfig flavorSigning.green
-  versionCode 1000
-  minSdkVersion 23
+  dimension = "flavor-type"
+  applicationId = "com.example.apple"
+  versionNameSuffix = "-green-prod"
+  signingConfig = flavorSigning.green
+  versionCode = 1000
+  minSdkVersion = 23
+  manifestPlaceholders = [deepLinkHost: "apple"]
 }
 ```
 
@@ -846,7 +848,8 @@ flutter_flavorizr:
    - `flutter test test/processors/darwin/darwin_add_build_configuration_processor_test.dart`
    - `flutter test test/processors/ios/build_configuration/ios_normalize_build_settings_processor_test.dart`
    - `flutter test test/processors/darwin/darwin_add_google_url_scheme_build_phase_processor_test.dart`
-6. Smoke in a multi-flavor app: `dart run flutter_flavorizr -f -p ios:buildTargets` and check Runner base `Debug` + one `Debug-<flavor>` for the four keys below.
+6. Confirm `AndroidFlavorizrLegacyProcessor` still emits Groovy Gradle 10 assignment (`dimension = `, `applicationId = `, `customConfig` as `key = value`, with a single `=` when the value already starts with `=`). Test: `flutter test test/processors/android/build_flavorizr_processor_test/`
+7. Smoke in a multi-flavor app: `dart run flutter_flavorizr -f -p ios:buildTargets` and check Runner base `Debug` + one `Debug-<flavor>` for the four keys below.
 
 ---
 
